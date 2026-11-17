@@ -284,7 +284,24 @@ input {
   display: grid;
   align-content: start;
   gap: 16px;
+  min-height: 0;
+  max-height: 512px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--teal) #30362b;
+  padding-right: 8px;
 }
+
+.side-panel:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.side-panel::-webkit-scrollbar { width: 8px; }
+.side-panel::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 8px; }
+.side-panel::-webkit-scrollbar-track { background: #30362b; border-radius: 8px; }
 
 .rank-list {
   display: grid;
@@ -401,6 +418,10 @@ td small {
 
   .map-section {
     grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    max-height: 360px;
   }
 }
 
